@@ -14,6 +14,6 @@ jobs:
   lab-documentation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate proposed lab addressing, policy and validation plan
         run: python3 -m unittest discover -s networking/pfsense-vlan-lab/tests -p 'test_*.py' -v

@@ -1,0 +1,13 @@
+# Optional lab-only auditd rules; review before installing on an Ubuntu VM.
+# Filesystem change monitoring; these paths normally exist on Ubuntu Server.
+-w /etc/passwd -p wa -k lab_identity
+-w /etc/group -p wa -k lab_identity
+-w /etc/shadow -p wa -k lab_identity
+-w /etc/gshadow -p wa -k lab_identity
+-w /etc/sudoers -p wa -k lab_privileges
+-w /etc/sudoers.d/ -p wa -k lab_privileges
+-w /etc/ssh/sshd_config -p wa -k lab_ssh_config
+-w /etc/ssh/sshd_config.d/ -p wa -k lab_ssh_config
+
+# This is a selective teaching sample, not a complete CIS audit rule set.
+# No execve-all, immutable audit policy, or unattended host mutations.

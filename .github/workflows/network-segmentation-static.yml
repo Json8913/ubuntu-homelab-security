@@ -1,0 +1,19 @@
+name: Network segmentation documentation checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab-documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate proposed lab addressing, policy and validation plan
+        run: python3 -m unittest discover -s networking/pfsense-vlan-lab/tests -p 'test_*.py' -v

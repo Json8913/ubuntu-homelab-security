@@ -1,0 +1,21 @@
+name: Hardening documentation and config checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Bash syntax
+        run: bash -n hardening/scripts/collect-baseline.sh
+      - name: Run offline config checks
+        run: python3 -m unittest discover -s hardening/tests -p 'test_*.py' -v

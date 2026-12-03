@@ -1,0 +1,11 @@
+# Lab sample for an Ubuntu host with SSH and a working systemd journal.
+# Verify access from a VM console before deployment; never apply blindly over SSH.
+[sshd]
+enabled = true
+port = ssh
+backend = systemd
+maxretry = 5
+findtime = 10m
+bantime = 15m
+# The distribution-selected banaction is intentionally not overridden.
+# Review nftables/UFW integration and trusted admin IPs before enabling.

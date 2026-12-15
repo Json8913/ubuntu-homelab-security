@@ -1,5 +1,7 @@
 # Ubuntu Server Home Lab Security
 
+[![Baseline demo](https://github.com/Json8913/ubuntu-homelab-security/actions/workflows/ubuntu-baseline-demo.yml/badge.svg?branch=main)](https://github.com/Json8913/ubuntu-homelab-security/actions/workflows/ubuntu-baseline-demo.yml) [![Hardening checks](https://github.com/Json8913/ubuntu-homelab-security/actions/workflows/hardening-static.yml/badge.svg?branch=main)](https://github.com/Json8913/ubuntu-homelab-security/actions/workflows/hardening-static.yml) [![Segmentation checks](https://github.com/Json8913/ubuntu-homelab-security/actions/workflows/network-segmentation-static.yml/badge.svg?branch=main)](https://github.com/Json8913/ubuntu-homelab-security/actions/workflows/network-segmentation-static.yml)
+
 I keep my Ubuntu Server and Jellyfin security notes here. The baseline script reports listening ports and checks local service and firewall status.
 
 ## Run it
